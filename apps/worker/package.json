@@ -1,0 +1,24 @@
+{
+  "name": "@deliverkit/worker",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "ts-node -r dotenv/config src/index.ts",
+    "build": "tsc --noEmit",
+    "start": "node -r dotenv/config dist/index.js",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@deliverkit/db": "workspace:*",
+    "bullmq": "^5.34.4",
+    "dotenv": "^16.4.7",
+    "ioredis": "^5.4.2",
+    "resend": "^4.0.0"
+  },
+  "devDependencies": {
+    "@deliverkit/config": "workspace:*",
+    "@types/node": "^22.10.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2"
+  }
+}

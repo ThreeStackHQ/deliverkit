@@ -1,0 +1,6 @@
+{
+  "name": "@deliverkit/config",
+  "version": "0.0.1",
+  "private": true,
+  "files": ["tsconfig.json", "tsconfig.base.json", ".eslintrc.json"]
+}
