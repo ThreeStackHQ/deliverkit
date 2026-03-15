@@ -173,11 +173,9 @@ export default function DomainsPage() {
           </p>
         </div>
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-          <DialogTrigger asChild>
-            <Button className="bg-teal-600 hover:bg-teal-700 text-white gap-1.5">
-              <Plus className="h-4 w-4" />
-              Add Domain
-            </Button>
+          <DialogTrigger className="inline-flex items-center gap-1.5 bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+            <Plus className="h-4 w-4" />
+            Add Domain
           </DialogTrigger>
           <DialogContent className="bg-slate-900 border-slate-700 text-white sm:max-w-md">
             <DialogHeader>

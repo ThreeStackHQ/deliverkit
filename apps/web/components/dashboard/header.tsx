@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import { signOut } from "next-auth/react";
-import { Menu, ChevronDown, LogOut, User } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Menu, ChevronDown, LogOut } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import {
   DropdownMenu,
@@ -38,15 +37,9 @@ export function DashboardHeader({ title, user }: DashboardHeaderProps) {
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b border-slate-800 bg-[#111827] px-4 sm:px-6">
       {/* Mobile hamburger */}
       <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-        <SheetTrigger asChild>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="lg:hidden text-slate-400 hover:text-white hover:bg-slate-800 -ml-2"
-          >
-            <Menu className="h-5 w-5" />
-            <span className="sr-only">Toggle sidebar</span>
-          </Button>
+        <SheetTrigger className="lg:hidden inline-flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 -ml-2 h-9 w-9 rounded-lg transition-colors">
+          <Menu className="h-5 w-5" />
+          <span className="sr-only">Toggle sidebar</span>
         </SheetTrigger>
         <SheetContent
           side="left"
@@ -66,19 +59,14 @@ export function DashboardHeader({ title, user }: DashboardHeaderProps) {
 
       {/* User menu */}
       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            className="flex items-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800 h-9 px-3"
-          >
-            <div className="w-7 h-7 rounded-full bg-teal-600 flex items-center justify-center text-xs font-semibold text-white flex-shrink-0">
-              {initials}
-            </div>
-            <span className="hidden sm:block text-sm max-w-[140px] truncate">
-              {user.name ?? user.email}
-            </span>
-            <ChevronDown className="h-3.5 w-3.5 opacity-60" />
-          </Button>
+        <DropdownMenuTrigger className="flex items-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800 h-9 px-3 rounded-lg transition-colors">
+          <div className="w-7 h-7 rounded-full bg-teal-600 flex items-center justify-center text-xs font-semibold text-white flex-shrink-0">
+            {initials}
+          </div>
+          <span className="hidden sm:block text-sm max-w-[140px] truncate">
+            {user.name ?? user.email}
+          </span>
+          <ChevronDown className="h-3.5 w-3.5 opacity-60" />
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"
